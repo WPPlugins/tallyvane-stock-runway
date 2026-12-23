@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin page: Runway, Dead stock and Settings tabs, CSV export.
+ * Admin page: Runway, Dead stock, Reorder Desk and Settings tabs, CSV export.
  *
  * @package TallyvaneStockRunway
  */
@@ -248,7 +248,7 @@ class TVSR_Admin {
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'runway';
 		$msg = isset( $_GET['tvsr_msg'] ) ? sanitize_key( wp_unslash( $_GET['tvsr_msg'] ) ) : '';
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
-		if ( ! in_array( $tab, array( 'runway', 'dead', 'settings' ), true ) ) {
+		if ( ! in_array( $tab, array( 'runway', 'dead', 'desk', 'settings' ), true ) ) {
 			$tab = 'runway';
 		}
 		$report = TVSR_Report::get();
@@ -256,6 +256,7 @@ class TVSR_Admin {
 		$tabs   = array(
 			'runway'   => __( 'Runway', 'tallyvane-stock-runway' ),
 			'dead'     => __( 'Dead stock', 'tallyvane-stock-runway' ),
+			'desk'     => __( 'Reorder Desk', 'tallyvane-stock-runway' ),
 			'settings' => __( 'Settings', 'tallyvane-stock-runway' ),
 		);
 		$notices = array(
@@ -276,7 +277,7 @@ class TVSR_Admin {
 				<?php endforeach; ?>
 			</nav>
 
-			<?php if ( 'settings' !== $tab ) : ?>
+			<?php if ( 'settings' !== $tab && 'desk' !== $tab ) : ?>
 				<div class="tvsr-cards">
 					<div class="tvsr-card tvsr-red"><span><?php echo esc_html( $t['now'] + $t['out'] ); ?></span><?php esc_html_e( 'reorder now or out of stock', 'tallyvane-stock-runway' ); ?></div>
 					<div class="tvsr-card tvsr-amber"><span><?php echo esc_html( $t['soon'] ); ?></span>
@@ -314,6 +315,8 @@ class TVSR_Admin {
 				self::runway_table( $report );
 			} elseif ( 'dead' === $tab ) {
 				self::dead_table( $report );
+			} elseif ( 'desk' === $tab ) {
+				TVSR_Desk::tab();
 			} else {
 				self::settings_form( $report['settings'] );
 			}

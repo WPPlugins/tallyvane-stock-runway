@@ -10,3 +10,7 @@
 .tvsr .tvsr-badge.tvsr-out,.tvsr .tvsr-badge.tvsr-now{background:#fcf0f1;color:#b32d2e}
 .tvsr .tvsr-badge.tvsr-soon{background:#fcf9e8;color:#996800}
 .tvsr .tvsr-badge.tvsr-ok{background:#edfaef;color:#007017}
+.tvsr .tvsr-po{border:1px solid #dcdcde;border-radius:6px;padding:4px 14px 10px;margin:12px 0;background:#fff;max-width:900px}
+.tvsr .tvsr-po h4{margin:10px 0}
+.tvsr .tvsr-po-form label{margin-right:12px;display:inline-block;margin-bottom:6px}
+.tvsr .tvsr-red-text{color:#b32d2e;font-weight:600}
